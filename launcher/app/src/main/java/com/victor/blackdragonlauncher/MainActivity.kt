@@ -181,7 +181,7 @@ class MainActivity : Activity() {
                 setPadding(0, dp(6), 0, 0)
             }
             item.addView(label, LinearLayout.LayoutParams(-1, dp(34)))
-            val cell = GridLayout.LayoutParams().apply {
+            val cell = android.widget.GridLayout.LayoutParams().apply {
                 width = 0
                 height = -2
                 columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f)
