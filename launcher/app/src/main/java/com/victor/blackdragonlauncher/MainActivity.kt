@@ -38,7 +38,7 @@ class MainActivity : Activity() {
     private val mainHandler = Handler(Looper.getMainLooper())
     private val apps = mutableListOf<LaunchableApp>()
     private lateinit var root: LinearLayout
-    private lateinit var grid: GridLayout
+    private lateinit var grid: LinearLayout
     private lateinit var search: EditText
     private lateinit var heading: TextView
     private var drawerOpen = false
@@ -95,9 +95,8 @@ class MainActivity : Activity() {
         root.addView(heading, matchWrap())
 
         val scroll = ScrollView(this).apply { isFillViewport = true; clipToPadding = false }
-        grid = GridLayout(this).apply {
-            columnCount = 4
-            useDefaultMargins = false
+        grid = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
         }
         scroll.addView(grid, ScrollView.LayoutParams(-1, -2))
         root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
@@ -150,43 +149,48 @@ class MainActivity : Activity() {
         val filtered = if (query.isBlank()) apps else apps.filter {
             it.label.contains(query.trim(), ignoreCase = true)
         }
-        filtered.forEach { app ->
-            val item = LinearLayout(this).apply {
-                orientation = LinearLayout.VERTICAL
-                gravity = Gravity.CENTER
-                setPadding(dp(3), dp(7), dp(3), dp(10))
-                isClickable = true
-                isFocusable = true
-                setOnClickListener { launch(app) }
+        filtered.chunked(4).forEach { rowApps ->
+            val row = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.TOP
             }
-            val icon = ImageView(this).apply {
-                setImageDrawable(app.icon)
-                scaleType = ImageView.ScaleType.FIT_CENTER
-                background = rounded(Color.rgb(34, 31, 25), 20)
-                clipToOutline = true
-                outlineProvider = object : ViewOutlineProvider() {
-                    override fun getOutline(view: View, outline: Outline) {
-                        outline.setRoundRect(0, 0, view.width, view.height, dp(20).toFloat())
-                    }
+            rowApps.forEach { app ->
+                val item = LinearLayout(this).apply {
+                    orientation = LinearLayout.VERTICAL
+                    gravity = Gravity.CENTER
+                    setPadding(dp(3), dp(7), dp(3), dp(10))
+                    isClickable = true
+                    isFocusable = true
+                    setOnClickListener { launch(app) }
                 }
-                contentDescription = app.label
+                val icon = ImageView(this).apply {
+                    setImageDrawable(app.icon)
+                    scaleType = ImageView.ScaleType.FIT_CENTER
+                    background = rounded(Color.rgb(34, 31, 25), 20)
+                    clipToOutline = true
+                    outlineProvider = object : ViewOutlineProvider() {
+                        override fun getOutline(view: View, outline: Outline) {
+                            outline.setRoundRect(0, 0, view.width, view.height, dp(20).toFloat())
+                        }
+                    }
+                    contentDescription = app.label
+                }
+                item.addView(icon, LinearLayout.LayoutParams(dp(52), dp(52)))
+                val label = TextView(this).apply {
+                    text = app.label
+                    textSize = 10.5f
+                    gravity = Gravity.CENTER
+                    maxLines = 2
+                    setTextColor(cream)
+                    setPadding(0, dp(6), 0, 0)
+                }
+                item.addView(label, LinearLayout.LayoutParams(-1, dp(34)))
+                row.addView(item, LinearLayout.LayoutParams(0, -2, 1f))
             }
-            item.addView(icon, LinearLayout.LayoutParams(dp(52), dp(52)))
-            val label = TextView(this).apply {
-                text = app.label
-                textSize = 10.5f
-                gravity = Gravity.CENTER
-                maxLines = 2
-                setTextColor(cream)
-                setPadding(0, dp(6), 0, 0)
+            repeat(4 - rowApps.size) {
+                row.addView(View(this), LinearLayout.LayoutParams(0, 1, 1f))
             }
-            item.addView(label, LinearLayout.LayoutParams(-1, dp(34)))
-            val cell = android.widget.GridLayout.LayoutParams().apply {
-                width = 0
-                height = -2
-                columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f)
-            }
-            grid.addView(item, cell)
+            grid.addView(row, LinearLayout.LayoutParams(-1, -2))
         }
         if (filtered.isEmpty()) {
             val empty = TextView(this).apply {
