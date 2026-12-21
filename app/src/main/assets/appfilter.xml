@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Experimental ADW fallback for apps without a dedicated icon.
+         Black outside the rounded-square cutout is removed from the original icon. -->
+    <iconmask img1="icon_mask_rounded" />
+    <scale factor="0.88" />
+
     <!-- Generated from public, maintained ADW icon-pack component databases.
          Drawable names are matched to this pack's PNG resource names. -->
     <item component="ComponentInfo{ai.photo.enhancer.photoclear/ai.photo.enhancer.photoclear.pages.a_splash.LauncherActivity}" drawable="ai_photo_enhancer_photoclear" />
