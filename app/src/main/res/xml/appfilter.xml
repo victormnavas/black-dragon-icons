@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- ADW fallback for apps without a dedicated icon.
-         Rounded-square mask: opaque inside the shape, transparent outside. -->
+         Black opaque pixels are erased by the mask; the transparent rounded-square opening remains. -->
     <iconmask img1="icon_mask_rounded" />
     <scale factor="0.88" />
 
