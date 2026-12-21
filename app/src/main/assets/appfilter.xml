@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- ADW icon-pack mappings merged from public icon-pack databases. -->
+    <!-- Generated from public, maintained ADW icon-pack component databases.
+         Drawable names are matched to this pack's PNG resource names. -->
     <item component="ComponentInfo{ai.photo.enhancer.photoclear/ai.photo.enhancer.photoclear.pages.a_splash.LauncherActivity}" drawable="ai_photo_enhancer_photoclear" />
     <item component="ComponentInfo{ai.photo.enhancer.photoclear/ai.photo.enhancer.photoclear.pages.a_splash.SplashActivity}" drawable="ai_photo_enhancer_photoclear" />
     <item component="ComponentInfo{ai.photo.enhancer.photoclear/ai.photo.enhancer.photoclear.RLaunch}" drawable="ai_photo_enhancer_photoclear" />
