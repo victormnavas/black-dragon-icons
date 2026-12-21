@@ -27,13 +27,13 @@ png_names = {p.stem for p in PNG_DIR.glob("*.png")}
 # launcher-generated masking, provided the launcher implements this extension.
 mask = app_root.find("iconmask")
 scale = app_root.find("scale")
-if mask is None or not (mask.attrib.get("img") == "icon_mask_rounded" or
-                        mask.attrib.get("img1") == "icon_mask_rounded"):
+if mask is None or not (mask.attrib.get("img") == "icon_mask_hexagon" or
+                        mask.attrib.get("img1") == "icon_mask_hexagon"):
     fail("Universal ADW iconmask fallback is missing or misconfigured")
 if scale is None or "factor" not in scale.attrib:
     fail("Universal ADW fallback scale is missing")
-if not (RES / "drawable" / "icon_mask_rounded.xml").exists():
-    fail("Universal ADW icon mask drawable is missing")
+if not (RES / "drawable" / "icon_mask_hexagon.xml").exists():
+    fail("Universal ADW hexagonal icon mask drawable is missing")
 listed = [node.attrib.get("drawable") for node in drawable_root.findall("item")]
 listed = [name for name in listed if name]
 missing_png = sorted(set(listed) - png_names)
