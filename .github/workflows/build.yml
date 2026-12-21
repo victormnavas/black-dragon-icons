@@ -23,6 +23,9 @@ jobs:
         with:
           gradle-version: '8.7'
 
+      - name: Validar recursos del paquete de iconos
+        run: python3 scripts/validate_iconpack.py
+
       - name: Compilar APK instalable
         run: gradle assembleRelease
 
