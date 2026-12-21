@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Experimental ADW fallback for apps without a dedicated icon.
-         Black outside the rounded-square cutout is removed from the original icon. -->
+    <!-- ADW fallback for apps without a dedicated icon.
+         Rounded-square mask: opaque inside the shape, transparent outside. -->
     <iconmask img1="icon_mask_rounded" />
     <scale factor="0.88" />
 
