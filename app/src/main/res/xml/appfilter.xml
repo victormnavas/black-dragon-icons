@@ -870,4 +870,21 @@
     <item component="ComponentInfo{xyz_blueskyweb_app/xyz_blueskyweb_app.MainActivity}" drawable="xyz_blueskyweb_app" />
     <item component="ComponentInfo{yota/yota.MainActivity}" drawable="yota" />
     <item component="ComponentInfo{youdrive_today/youdrive_today.MainActivity}" drawable="youdrive_today" />
+
+    <!-- Correct Android package/component mappings for common apps -->
+    <item component="ComponentInfo{com.whatsapp/.Main}" drawable="com_whatsapp" />
+    <item component="ComponentInfo{com.whatsapp/com.whatsapp.Main}" drawable="com_whatsapp" />
+    <item component="ComponentInfo{com.brave.browser/com.google.android.apps.chrome.Main}" drawable="com_brave_browser" />
+    <item component="ComponentInfo{com.brave.browser/.MainActivity}" drawable="com_brave_browser" />
+    <item component="ComponentInfo{com.android.contacts/.activities.PeopleActivity}" drawable="com_android_contacts" />
+    <item component="ComponentInfo{com.android.contacts/.activities.DialtactsActivity}" drawable="com_android_contacts" />
+    <item component="ComponentInfo{com.android.contacts/.activities.TwelveKeyDialer}" drawable="com_android_contacts_activities_twelvekeydialer" />
+    <item component="ComponentInfo{com.android.contacts/.activities.DialtactsContactsEntryActivity}" drawable="com_android_contacts" />
+    <item component="ComponentInfo{com.android.mms/.ui.MmsTabActivity}" drawable="com_android_mms" />
+    <item component="ComponentInfo{com.android.mms/.ui.ConversationList}" drawable="com_android_mms" />
+    <item component="ComponentInfo{com.google.android.apps.messaging/.ui.ConversationListActivity}" drawable="com_android_mms" />
+    <item component="ComponentInfo{com.android.dialer/.DialtactsActivity}" drawable="com_android_phone" />
+    <item component="ComponentInfo{com.google.android.dialer/.extensions.DialtactsActivity}" drawable="com_google_android_dialer" />
+    <item component="ComponentInfo{com.android.phone/.EmergencyDialer}" drawable="com_android_phone" />
+
 </resources>
