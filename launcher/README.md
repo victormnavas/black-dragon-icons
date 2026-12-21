@@ -38,3 +38,8 @@ This is an initial foundation, not the finished launcher. The following are not 
 - Release signing and device validation.
 
 No Zephyr source code or assets are included. The implementation is being written independently.
+
+
+## Build status
+
+The CI workflow uses the Android SDK preinstalled on GitHub-hosted runners and builds a debug APK artifact automatically on launcher changes.
