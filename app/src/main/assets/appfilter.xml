@@ -2,7 +2,7 @@
 <resources>
     <!-- ADW fallback for apps without a dedicated icon.
          Black opaque pixels are erased by the mask; the transparent rounded-square opening remains. -->
-    <iconmask img1="icon_mask_rounded" />
+    <iconmask img="icon_mask_rounded" img1="icon_mask_rounded" />
     <scale factor="0.88" />
 
     <!-- Generated from public, maintained ADW icon-pack component databases.
